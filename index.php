@@ -12,11 +12,11 @@ require 'includes/auth_guard.php';
 </head>
 <body>
     <?php include 'includes/sidebar.php'; ?>
-    
+
     <main class="main-content">
         <header class="topbar">
             <h1>Panel de Control</h1>
-            <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
                 <div style="font-weight: bold; font-size: 0.85rem; color: #5e6c84;">
                     FECHA DEL SISTEMA: <span id="fecha-actual">Cargando...</span>
                 </div>
