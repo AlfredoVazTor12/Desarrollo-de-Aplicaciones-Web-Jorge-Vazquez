@@ -1,13 +1,3 @@
--- ============================================================================
--- Base de Datos: DevTrack (Sistema de Gestión de Proyectos y Repositorios)
--- Motor: MySQL 8.0+ / MariaDB 10.4+
--- ============================================================================
-
--- Nota: En entornos locales (XAMPP/Laragon), puedes crear y seleccionar la BD:
--- CREATE DATABASE IF NOT EXISTS devtrack_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
--- USE devtrack_db;
-
--- 1. Tabla de Usuarios (Autenticación y Control de Acceso)
 CREATE TABLE IF NOT EXISTS usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL,
@@ -16,7 +6,6 @@ CREATE TABLE IF NOT EXISTS usuarios (
     creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- 2. Tabla de Proyectos (Operaciones CRUD y Borrado Lógico)
 CREATE TABLE IF NOT EXISTS proyectos (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(150) NOT NULL,
@@ -34,6 +23,5 @@ CREATE TABLE IF NOT EXISTS proyectos (
         ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Índices para optimizar consultas por estado y usuario
 CREATE INDEX idx_proyectos_estado ON proyectos(estado);
 CREATE INDEX idx_proyectos_usuario ON proyectos(usuario_id);
